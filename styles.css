@@ -3654,3 +3654,16 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.01em; font-we
     --reed-sub: light-dark(#0e2b22, #060d0b);
 }
 .pd-seed-b { fill: var(--seed-b); }
+
+/* ---- footer text sits in the middle of the open water ----
+   The frame grows with the viewport (18vw) but the text block does not, so
+   on wide screens the text stayed tucked under the reeds with a wide band
+   of empty water below it. The reeds end at about 0.55 of the frame, so
+   the text now starts at least 30px below that, and when the frame is
+   taller than the text needs, the block is centred in what is left. */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--footer-scene-h) * 0.55 + 30px);
+}
