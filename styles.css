@@ -8,20 +8,27 @@
    blocks under "Night numbers".
    ========================================================================== */
 
-/* ---------- Fonts (self-hosted variable woff2) ---------- */
+/* ---------- Fonts (self-hosted woff2) ---------- */
 @font-face {
-    font-family: "Inter";
+    font-family: "Atkinson Hyperlegible Next";
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 300 700;
     font-display: swap;
-    src: url("/assets/fonts/inter-var.woff2") format("woff2");
+    src: url("/assets/fonts/atkinson-next-var.woff2") format("woff2");
 }
 @font-face {
-    font-family: "Fraunces";
+    font-family: "Averia Serif Libre";
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 400;
     font-display: swap;
-    src: url("/assets/fonts/fraunces-var.woff2") format("woff2");
+    src: url("/assets/fonts/averia-serif-libre-400.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Averia Serif Libre";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/assets/fonts/averia-serif-libre-700.woff2") format("woff2");
 }
 
 /* ==========================================================================
@@ -75,8 +82,8 @@
     --firefly: light-dark(transparent, var(--amber-soft));
 
     /* Type */
-    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Averia Serif Libre", Georgia, "Times New Roman", serif;
     --font-mono: ui-monospace, "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace;
 
     --fs-label:     0.75rem;                                        /* 12 */
@@ -3322,3 +3329,328 @@ main, .page, .toc, .toc ol { min-width: 0; }
     .icon-btn:active { transform: none; }
     .scroll-cue svg { animation: none; }
 }
+
+/* ===== 2026-11 visual refresh: chrome reductions ===== */
+/* Hero: the name is the opening; no greeting formula, no restated chip row, no scroll prompt. */
+.greeting, .twigs, .scroll-cue { display: none; }
+/* Labels: sentence case, no tracking. Dropped where they only repeat the heading. */
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: var(--fs-small); font-weight: 500; }
+.teaser .eyebrow, #contact .panel > .eyebrow { display: none; }
+/* One pane, columns inside: a card in a pane is a box in a box. */
+.panel .card { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.panel a.card:is(:hover, :focus-visible) { background: none; box-shadow: none; }
+.panel .card .card-body { padding: 0; }
+.panel .card .card-media { border: 1px solid var(--hairline); border-radius: var(--r-sm); overflow: hidden; margin-bottom: var(--space-4); }
+.panel a.card:is(:hover, :focus-visible) :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+@media (min-width: 900px) {
+    .panel :is(.grid-3, .grid-2) { column-gap: var(--space-16); }
+    .panel :is(.grid-3, .grid-2) > .card + .card::before {
+        content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--space-16) / -2);
+        width: 1px; background: var(--hairline);
+    }
+}
+/* Reading surfaces are paper, not clear glass: with the inner boxes gone the pane
+   itself has to carry the text. Clear glass stays on the nav. */
+main .panel.glass { --glass-tint: var(--paper-tint); }
+/* Arrows only where they say something: a link that leaves the site. */
+a.card :is(h2, h3)::after { display: none; }
+/* A linked title is underlined at rest: without its box, the underline is the only cue. */
+.panel a.card :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--accent-ink) 60%, transparent); }
+.panel a.card:is(:hover, :focus-visible) :is(h2, h3) { text-decoration-thickness: 2px; text-decoration-color: var(--accent-ink); }
+.meta-label { text-transform: none; letter-spacing: 0; font-size: var(--fs-small); font-weight: 500; }
+/* Footer colophon */
+.colophon { max-width: 60ch; margin-inline: auto; font-size: var(--fs-small); line-height: 1.5; text-wrap: balance; }
+.colophon a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.site-footer--slim .colophon + .copyright { margin-top: var(--space-3); }
+/* The open bands were a thin veil whose inner cards carried the text. With the
+   cards gone the veil becomes the same paper as every other reading pane, and
+   the title strip no longer needs a tint of its own. */
+.band--open > .panel { background: var(--paper-tint); }
+.band--open .section-head { background: none; border-bottom-color: var(--hairline); }
+
+/* ---- round 3: humid green. The sand horizon and grey-teal distance were
+   the dry cues; wet air hazes toward white and blue-green, and foliage keeps
+   its chroma through it. The ramp is picked step by step, not mixed between
+   two ends: blue-green far, leaf green in the middle, deep warm green near. ---- */
+:root {
+    --canopy-near: light-dark(#124f2b, #0a1f15);
+    --canopy-far:  light-dark(#5fa39c, #3d6d68);
+    --sky-1: light-dark(#b9cdca, #0c1719);
+    --sky-2: light-dark(#e0ebe4, #152629);
+    --cp-1: light-dark(#63a39d, #416f6c);
+    --cp-2: light-dark(#52998c, #386761);
+    --cp-3: light-dark(#429078, #2f5c52);
+    --cp-4: light-dark(#368862, #264f40);
+    --cp-5: light-dark(#2c7b4b, #1c3f2e);
+    --cp-6: light-dark(#1f6839, #132f20);
+    --cp-7: var(--canopy-near);
+}
+
+/* ---- round 3: the pond takes the forest's colour. Jade water that darkens
+   toward the far shore, green land with a bright moss lip, leaves that are
+   leaves. The scene keeps its proportions at any width instead of capping
+   at 260px, which is what cut the top off the large bank on wide screens. ---- */
+:root {
+    --water-far:  light-dark(#2b6b5a, #0d1f1e);
+    --water-near: light-dark(#86b8a8, #1b3431);
+    --rock: light-dark(#5e6c66, #343d3a);
+    --rock-sub: light-dark(#5c9283, #20352f);
+    --moss: light-dark(#6a9440, #2e4a26);
+    --reed: light-dark(#2d5a2e, #2b3d2c);
+    --reed-back: light-dark(#5b8c4c, #3a4f38);
+    --reed-sub: light-dark(#3d7360, #1b2e29);
+    --scrub: light-dark(#123a24, #0c1a13);
+    --shal: light-dark(#2a5848, #060c0c);
+    --bank-moss: light-dark(#5a8a3b, #26401f);
+    --rock-wet: light-dark(#34453e, #171d1c);
+    --lily: light-dark(#63a57a, #2f4d3c);
+}
+:root { --ft-land: light-dark(#1b4a2f, #0a1611); --water-refl: light-dark(#143f2c, #050d0b); }
+.ft-land { fill: var(--ft-land); }
+.ft-land-refl { fill: var(--ft-land); opacity: 0.36; }
+.site-footer { --footer-scene-h: max(130px, 18vw); }
+.colophon { color: inherit; }
+.gs-water-r { stop-color: var(--water-refl); }
+/* each page keeps its own weather, in the same wet key */
+:root[data-biome="projects"] { --sky-1: light-dark(#b3cac3, #0d1915); --sky-2: light-dark(#d9e8dd, #16261f); }
+:root[data-biome="about"]    { --sky-1: light-dark(#b8c2cb, #121622); --sky-2: light-dark(#dedfe4, #1e2030); }
+:root[data-biome="veraflux"] { --sky-1: light-dark(#b6cdd0, #0c171a); --sky-2: light-dark(#e6ecde, #172523); }
+
+/* ---- type: body. Atkinson Hyperlegible Next for reading, because the text
+   sits on glass in front of rain. Headings are set at the end of this file. ---- */
+body { font-feature-settings: normal; }
+h1, h2, h3 { font-optical-sizing: none; }
+/* panes a step warmer, so they read as lit paper against the wet green */
+:root { --paper-tint: light-dark(color-mix(in srgb, color-mix(in srgb, var(--paper) 48%, #f6e9d2) 90%, transparent),
+                                 color-mix(in srgb, #221e18 86%, transparent)); }
+.colophon { max-width: 70ch; text-wrap: balance; }
+:root { --shrine: light-dark(#0b2a1b, #040b08); }
+
+/* ---- round 4, from the blind illustration review: the greens were mint.
+   Yellower and deeper, and the middle distance keeps more of its colour. ---- */
+:root {
+    --canopy-near: light-dark(#0e4720, #091d12);
+    --cp-3: light-dark(#479a6c, #2f5c4c);
+    --cp-4: light-dark(#3a8f50, #26503a);
+    --cp-5: light-dark(#2e7f3a, #1c402a);
+    --cp-6: light-dark(#1f6a2c, #13301d);
+    --gs-3a: color-mix(in srgb, var(--cp-3) 66%, var(--sky-2));
+    --gs-3b: color-mix(in srgb, var(--cp-3) 44%, var(--sky-2));
+    --gs-4a: color-mix(in srgb, var(--cp-4) 78%, var(--sky-2));
+    --gs-4b: color-mix(in srgb, var(--cp-4) 56%, var(--sky-2));
+    --gs-5a: color-mix(in srgb, var(--cp-5) 92%, var(--sky-2));
+    --gs-5b: color-mix(in srgb, var(--cp-5) 70%, var(--sky-2));
+    --gs-6a: var(--cp-6);
+    --gs-6b: color-mix(in srgb, var(--cp-6) 80%, var(--sky-2));
+    --crest-stroke: light-dark(transparent, color-mix(in srgb, var(--mist-veil) 13%, transparent));
+}
+
+/* ---- round 4, from the blind page review: panes went grey-olive where the
+   green showed through, and cool on phones. Warmer and denser, everywhere. ---- */
+html:root { --paper-tint: light-dark(color-mix(in srgb, color-mix(in srgb, var(--paper) 42%, #f6e9d2) 94%, transparent),
+                                     color-mix(in srgb, #221e18 86%, transparent)); }
+a.card :is(h2, h3) { text-decoration-color: color-mix(in srgb, var(--accent-ink) 34%, transparent); }
+
+/* ---- round 5: at night the two far ranges were mixed so close to the sky,
+   and faded so far toward it at the base, that they read as see-through.
+   They are solid silhouettes a step lighter than the sky now, and the mist
+   in front of them is thinner. Day values are unchanged. ---- */
+:root {
+    --gs-1a: light-dark(color-mix(in srgb, var(--cp-1) 32%, var(--sky-1)), color-mix(in srgb, var(--cp-1) 50%, var(--sky-1)));
+    --gs-1b: light-dark(color-mix(in srgb, var(--cp-1) 18%, var(--sky-1)), color-mix(in srgb, var(--cp-1) 42%, var(--sky-1)));
+    --gs-2a: light-dark(color-mix(in srgb, var(--cp-2) 44%, var(--sky-1)), color-mix(in srgb, var(--cp-2) 64%, var(--sky-1)));
+    --gs-2b: light-dark(color-mix(in srgb, var(--cp-2) 28%, var(--sky-1)), color-mix(in srgb, var(--cp-2) 54%, var(--sky-1)));
+    --mist-veil: light-dark(color-mix(in srgb, var(--sky-2) 38%, white),
+                            color-mix(in srgb, var(--mist) 14%, var(--sky-2)));
+}
+
+/* ===== round 5: inside the panes =====
+   Three sections, three kinds of content, so three forms instead of one
+   repeated grid of label, title, blurb.
+   Engineering is three entries into a single write-up: a contents list. One
+   entry per row, the topic in a narrow left column where it works as a row
+   header, the claim unbroken on one line, hairlines between rows.
+   Design is three case studies led by their images: a gallery, side by side,
+   so the images can be compared. The images separate the columns, so the
+   vertical rules go.
+   Other projects is two minor items: two columns, kept small. */
+:root { --entry-col: 9.5rem; }
+.panel .grid-3:not(:has(.card-media)) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.panel .grid-3:not(:has(.card-media)) > .card { padding-block: var(--space-5); }
+.panel .grid-3:not(:has(.card-media)) > .card:first-child { padding-top: var(--space-1); }
+.panel .grid-3:not(:has(.card-media)) > .card:last-child { padding-bottom: var(--space-1); }
+.panel .grid-3:not(:has(.card-media)) > .card + .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; width: auto; height: 1px; background: var(--hairline);
+}
+@media (min-width: 721px) {
+    .panel .grid-3:not(:has(.card-media)) .card-body {
+        display: grid; grid-template-columns: var(--entry-col) minmax(0, 1fr);
+        column-gap: var(--space-6); row-gap: var(--space-2); align-items: first baseline;
+    }
+    .panel .grid-3:not(:has(.card-media)) .card-body > .eyebrow { grid-column: 1; grid-row: 1 / span 4; }
+    .panel .grid-3:not(:has(.card-media)) .card-body > :not(.eyebrow) { grid-column: 2; }
+}
+@media (min-width: 900px) {
+    .panel .grid-3:has(.card-media) > .card + .card::before { display: none; }
+    .panel .grid-3:has(.card-media) { column-gap: var(--space-8); }
+}
+/* Thumbnails: the fade ran to transparent, which over a dark pane became a
+   smudge. The frame takes the screenshots' own paper colour so the fade has
+   somewhere to go, and at night the whole frame dims, not only the image. */
+:root { --shot-paper: #f2f2ee; }
+.panel .card .card-media { background: var(--shot-paper); }
+[data-theme="dark"] .panel .card .card-media { filter: brightness(0.7) contrast(0.95); }
+[data-theme="dark"] .panel .card .card-media img { filter: none; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .panel .card .card-media { filter: brightness(0.7) contrast(0.95); }
+    :root:not([data-theme="light"]) .panel .card .card-media img { filter: none; }
+}
+/* measure: about 70 characters. A ch is the width of a zero, wider than the
+   average letter in this face, so 68ch was letting 90 and more through. */
+.panel .card .card-body > p, .teaser p { max-width: 56ch; }
+
+/* The four Veraflux capabilities are a list of things it does, not a list of
+   things ticked off. Plain ledger lines, no icon. */
+.featured-copy .list-check { gap: 0; margin-top: var(--space-6); border-top: 1px solid var(--hairline); }
+.featured-copy .list-check > li { display: block; padding-block: 0.5rem; border-bottom: 1px solid var(--hairline); font-weight: 400; }
+.featured-copy .list-check > li::before { display: none; }
+/* every home pane starts its content on the same left edge */
+.band.featured > .panel--roomy { padding-inline: clamp(var(--space-6), 3.2vw, var(--space-10)); }
+
+/* ===== round 5: phones =====
+   Touch devices get no backdrop blur, and their fallback tint was the cool
+   page paper, so the warm room turned grey exactly where most people see it. */
+@media (pointer: coarse) {
+    .glass-paper, .band > .glass.panel, .page > .glass.panel, .page > .glass.panel--roomy {
+        --glass-tint: light-dark(color-mix(in srgb, color-mix(in srgb, var(--paper) 42%, #f6e9d2) 95%, transparent),
+                                 color-mix(in srgb, #221e18 92%, transparent));
+        --paper-tint: var(--glass-tint);
+    }
+}
+/* Contact: the address with its copy button, then the two profiles together.
+   Left to wrap, the last profile fell onto a line of its own. */
+@media (max-width: 480px) {
+    .contact-row { display: grid; grid-template-columns: auto 1fr; justify-items: start; }
+    .contact-row > .contact-email, .contact-row > .btn { grid-column: 1 / -1; }
+}
+
+/* ===== round 5: smaller defects ===== */
+/* Text scrolling under the nav stayed legible through it. Denser tint and
+   more blur: still glass, no longer a second line of text. */
+.navbar-glass {
+    --glass-tint: light-dark(color-mix(in srgb, #f4e7d3 84%, transparent), color-mix(in srgb, #2a251e 88%, transparent));
+    --glass-blur: 20px;
+}
+/* reading measure on the inner pages ran to 90 and 100 characters */
+.prose p, .prose li, .intro .lead, .intro .status { max-width: 58ch; }
+
+/* ===== round 5b, from the QA pass ===== */
+/* capability rules stop where the paragraph above them stops */
+.featured-copy .lead, .featured-copy .list-check { max-width: 30rem; }
+/* phones: panes with lists started their text 4px left of every other pane */
+@media (max-width: 600px) { .panel:has(> .grid-3, > .grid-2) { padding-inline: var(--space-4); } }
+/* linked titles: one quiet rule, same weight in both themes */
+.panel a.card :is(h2, h3) { text-decoration-color: color-mix(in srgb, currentColor 26%, transparent); text-underline-offset: 0.26em; }
+/* text links were 24px tall on touch screens */
+@media (pointer: coarse) { .link-arrow, .contact-email { padding-block: 0.6rem; } }
+
+/* ===== type: headings =====
+   Owner chose Averia Serif Libre on 2026-11-25 (cosy direction). Regular weight
+   throughout: bold was too heavy at entry-title size, and the owner found it
+   too animated for the page name (trial, 2026-11-25). Body stays Atkinson Hyperlegible Next. */
+:root { --track-display: -0.01em; }
+h1 { font-size: var(--fs-h1); line-height: 1.12; font-weight: 400; }
+h2 { font-size: var(--fs-h2); line-height: 1.2; font-weight: 400; }
+h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.01em; font-weight: 400; }
+
+/* ===== pond, second pass (2026-11-25) =====
+   The water was a pale sheet because it reflected nothing. A pond under
+   forest is mostly a picture of the forest, so the water takes the forest's
+   depth, the far bank is mirrored in it, and thin slivers of sky cut across.
+   Footer text turns pale in both themes to sit on the deeper water. */
+:root {
+    --water-far:  light-dark(#1b4a47, #0b1a18);
+    --water-near: light-dark(#34716a, #1f3a36);
+    --frefl: light-dark(#143b27, #050d0b);
+    --glint: light-dark(#d3ecdf, #56776d);
+    --rock-sub: light-dark(#153c30, #0a1614);
+    --reed-sub: light-dark(#123524, #0a1614);
+    --reed-back: light-dark(#3f7238, #334832);
+    --shal: light-dark(#4d8f6b, #1c3a2f);
+    --lily: light-dark(#5a9651, #2f4d3c);
+    --seed: light-dark(#5e4a2e, #4a3f2a);
+    --band-hi: light-dark(#cfeadd, #3a5852);
+    --band-lo: light-dark(#0f3024, #071312);
+    --foot-ink: light-dark(#f1f7f1, #c3cfc4);
+    --foot-ink-quiet: light-dark(#eaf3ea, #b4c0b6);
+    --foot-ink-strong: light-dark(#f1f7f1, #eef2ec);
+    --foot-link: light-dark(#fbe2c2, #eaa862);
+    --foot-link-hover: light-dark(#fde8cc, #f4c38e);
+    --foot-focus: light-dark(#f2bd80, #eaa862);
+    --ring-hi: light-dark(#a9d6cc, #a9c4cf);
+    --ring-lo: light-dark(#143f3c, #2b3b45);
+}
+.gs-frefl { stop-color: var(--frefl); }
+.ft-glint { fill: var(--glint); }
+.ft-contact { fill: var(--frefl); opacity: 0.7; }
+.pd-seed { fill: var(--seed); }
+.gs-bhi { stop-color: var(--band-hi); }
+.gs-blo { stop-color: var(--band-lo); }
+.site-footer { color: var(--foot-ink); }
+.site-footer .copyright { color: var(--foot-ink-quiet); }
+
+/* footer note: lines break between sentences, not inside one */
+.colophon > span { display: inline-block; }
+
+/* ===== pond, third pass (2026-11-28): the review items left open ===== */
+:root {
+    --rock-sub: light-dark(#1c3a3b, #0a1614);
+    --lily: light-dark(#5a9651, #2f4d3c);
+    --lily-b: light-dark(#74a548, #3b5a37);
+}
+.pd-lily-b { fill: var(--lily-b); }
+.pd-lily-sh { fill: var(--frefl); opacity: 0.5; }
+.ft-cut { fill: var(--glint); opacity: 0.2; }
+/* Rings were tuned against pale water and came out as bright wire on the
+   deeper pond. A ripple is a small step from the water it is in. */
+.rr-hi { stroke: var(--ring-hi); stroke-width: 0.9; }
+.rr-lo { stroke: var(--ring-lo); stroke-width: 0.9; }
+.is-stipple .rr-hi, .is-stipple .rr-lo { stroke-width: 0.7; }
+:root[data-intensity="rain"] .rain-site { opacity: 0.6; }
+
+/* Footer contact on the deeper pond: the links were coloured for pale water.
+   Pale text and amber links in both themes now, as night already had. */
+.footer-email { color: var(--foot-ink-strong); }
+.footer-email .icon,
+.footer-links a { color: var(--foot-link); }
+.footer-links a:is(:hover, :focus-visible) { color: var(--foot-link-hover); }
+.footer-email:hover { background: rgb(255 255 255 / 0.08); }
+.site-footer :focus-visible { outline-color: var(--foot-focus); }
+
+/* footer brand marks follow the pale footer text in light mode too */
+.site-footer .brand--gh::before, .site-footer .brand--doc::before { background-color: #fff; }
+.site-footer .brand--li::before { background-image: url("/assets/brand/linkedin-in-white.png"); }
+
+/* ===== pond, fourth pass (2026-11-28): second blind review ===== */
+:root {
+    /* the lime strips were the loudest shapes after the lit windows */
+    --bank-moss: light-dark(#4f7c3f, #24391f);
+    --moss: light-dark(#62893f, #2e4a26);
+    --lily: light-dark(#5a9651, #2f4d3c);
+    --lily-b: light-dark(#4d8259, #2a4636);
+    --seed: light-dark(#6f5c2e, #7a6a40);
+    --reed: light-dark(#2c5a2f, #2b3d2c);
+    --reed-sub: light-dark(#102f24, #070f0d);
+}
+
+/* ===== bulrush, after a botanical review (2026-11-28) ===== */
+:root {
+    /* stems a step darker than the moss strip they cross; back stems recede */
+    --reed: light-dark(#386a35, #2f4a36);
+    --reed-back: light-dark(#245238, #2a3f35);
+    --seed: light-dark(#644a28, #5a4428);
+    --seed-b: light-dark(#49351d, #44331e);
+    --reed-sub: light-dark(#0e2b22, #060d0b);
+}
+.pd-seed-b { fill: var(--seed-b); }

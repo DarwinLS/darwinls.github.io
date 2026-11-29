@@ -215,8 +215,8 @@ def head_block(page):
         '<link rel="stylesheet" href="/styles.css">',
         '<link rel="stylesheet" href="/transitions.css">',
         '<link rel="stylesheet" href="/effects.css">',
-        '<link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>',
-        '<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>',
+        '<link rel="preload" href="/assets/fonts/averia-serif-libre-400.woff2" as="font" type="font/woff2" crossorigin>',
+        '<link rel="preload" href="/assets/fonts/atkinson-next-var.woff2" as="font" type="font/woff2" crossorigin>',
     ]
     lines += [f'<link rel="stylesheet" href="{href}">' for href in page.get("css", [])]
     lines += [f'<link rel="preload" href="{href}" as="font" type="font/woff2" crossorigin>' for href in page.get("fonts", [])]
@@ -344,6 +344,7 @@ def footer_block(page):
         # the page already ends with a full contact card
         return f"""<footer class="site-footer site-footer--slim">
 {scene}
+    <p class="colophon"><span>Inspired by Alishan, Taiwan, in the rain.</span> <span>My favorite place I've been.</span> <span>Drawn in SVG by a seeded script, <a href="https://github.com/DarwinLS/darwinls.github.io/blob/main/tools/scene_gen.py">scene_gen.py</a>.</span></p>
     <p class="copyright">&copy; 2026 Darwin Smith</p>
 </footer>"""
     return f"""<footer class="site-footer">

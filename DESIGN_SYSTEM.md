@@ -90,8 +90,9 @@ for `--amber` on a text node is the single easiest way to fail an audit here.
 
 ### Type
 
-Two faces, both self-hosted variable woff2: **Fraunces** for display, **Inter**
-for body and UI. Ten size steps, fluid where fluidity helps:
+Two faces, both self-hosted woff2: **Averia Serif Libre** for display, set at
+regular weight for every heading, and **Atkinson Hyperlegible Next** for body
+and UI. Ten size steps, fluid where fluidity helps:
 
 | Token | Value |
 |---|---|
@@ -257,7 +258,7 @@ time-of-day default.
 sky, and `projects`, `about` and `veraflux`, which each retint it.
 
 **Scenery** is five generated SVG landscapes in `assets/scenes/`, written by
-`tools/scene_gen.py` (1,802 lines). They are `position: fixed` behind the page at
+`tools/scene_gen.py` (2,369 lines). They are `position: fixed` behind the page at
 `z-index: -2`, which is why the glass has something to show and also why
 screenshot diffing a scrolled region of this site does not work: the scene does
 not move with the content.
