@@ -3448,8 +3448,13 @@ h1, h2, h3 { font-optical-sizing: none; }
 
 /* ---- round 4, from the blind page review: panes went grey-olive where the
    green showed through, and cool on phones. Warmer and denser, everywhere. ---- */
-html:root { --paper-tint: light-dark(color-mix(in srgb, color-mix(in srgb, var(--paper) 42%, #f6e9d2) 94%, transparent),
-                                     color-mix(in srgb, #221e18 86%, transparent)); }
+/* 2026-11-30, owner's pick from glass lab 2 (_private/glass-lab-2): 86% by
+   day and 70% at night, down from 94% and 86%, so the panes let some scenery
+   through. Measured worst contrast in the lab: body 5.1 by day over the
+   darkest forest, 6.1 at night over the mid ridges. 78% by day measured
+   4.46 and was rejected. */
+html:root { --paper-tint: light-dark(color-mix(in srgb, color-mix(in srgb, var(--paper) 42%, #f6e9d2) 86%, transparent),
+                                     color-mix(in srgb, #221e18 70%, transparent)); }
 a.card :is(h2, h3) { text-decoration-color: color-mix(in srgb, var(--accent-ink) 34%, transparent); }
 
 /* ---- round 5: at night the two far ranges were mixed so close to the sky,
@@ -3660,10 +3665,153 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.01em; font-we
    on wide screens the text stayed tucked under the reeds with a wide band
    of empty water below it. The reeds end at about 0.55 of the frame, so
    the text now starts at least 30px below that, and when the frame is
-   taller than the text needs, the block is centred in what is left. */
-.site-footer {
+   taller than the text needs, the block is centred in what is left.
+   Only the short note footer: the contact footer is taller, and lowering
+   it put its links on the paler near water, where the LinkedIn link
+   measured 4.1:1 at 1440 wide. It keeps the earlier position. */
+.site-footer--slim {
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding-top: calc(var(--footer-scene-h) * 0.55 + 30px);
+}
+
+/* ---- container pass 2026-11-30: measured defects ----
+   The home panes with a header strip kept a fixed 22px corner while every
+   other pane follows --r (16px on phones), and on phones their strip was
+   bled out by the desktop padding (24px) while the pane's side padding
+   had dropped to 16px, so the strip's rule ran 8px past the pane. */
+.band--open > .panel { border-radius: var(--r); }
+.band--open .section-head { border-radius: calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0; }
+@media (max-width: 600px) {
+    .band--open > .panel:has(> .grid-3, > .grid-2) > .section-head {
+        margin-inline: calc(-1 * var(--space-4));
+        padding-inline: var(--space-4);
+    }
+}
+
+/* ==========================================================================
+   Container pass, 2026-11-30 (owner approved). Research and reviews:
+   _private/research/container-research-2026-11.md, _private/review-containers/
+   ========================================================================== */
+:root {
+    /* Two densities of ONE warm glass. "Reading" is the paper tint the long
+       panes already use. "Chrome" is for the surfaces that frame a page:
+       its header, the contents strip, the next-page cards and the contact
+       pane. It used to be a thin tint (62% by day, 46% at night), which let
+       the ridges behind recolour it: mint by day, slate at night, with green
+       blotches where the lip bends the scenery. Denser and more blurred, it
+       keeps a little of what is behind it without taking its colour. */
+    --chrome-tint: light-dark(color-mix(in srgb, #f4e7d3 84%, transparent),
+                              color-mix(in srgb, #2e2820 84%, transparent));
+    --chrome-tint-hi: light-dark(color-mix(in srgb, #f8eddc 92%, transparent),
+                                 color-mix(in srgb, #3a3329 90%, transparent));
+    /* a pane's own edge by day: cream on pale mist had only a shadow */
+    --pane-edge: light-dark(rgb(74 56 30 / 0.16), rgb(0 0 0 / 0));
+    /* the ground a product capture sits on inside a glass mount */
+    --mount-sheet: light-dark(#ffffff, #21211f);
+}
+main :is(.intro, .toc, .nav-card, .about-block).glass {
+    --glass-tint: var(--chrome-tint);
+    --glass-blur: 20px;
+}
+main .nav-card.glass:is(:hover, :focus-visible) { --glass-tint: var(--chrome-tint-hi); }
+
+/* ---- one edge per pane ----
+   The header's inner frame was the only double edge on the site, and the
+   back-face rim drew a second line inside the bottom right corner of every
+   pane at night. Each pane now has the lit rim and, by day, a 1px warm
+   line outside it. */
+.glass--frame { outline: none; }
+main :is(.glass, .glass-paper) { --g-back-o: 0; }
+/* Shadow by size (owner's pick, lab option 3): a large pane sits higher
+   and throws a deeper shadow, a small card sits close. */
+:root {
+    --shadow-pane: 0 1px 2px var(--shadow-b), 0 8px 16px -6px var(--shadow-b), 0 32px 48px -24px var(--shadow-c);
+    --shadow-card: 0 1px 2px var(--shadow-b), 0 3px 6px -2px var(--shadow-b);
+}
+main .glass { --g-shadow: 0 0 0 1px var(--pane-edge), var(--shadow-pane); }
+main :is(.nav-card, .toc).glass { --g-shadow: 0 0 0 1px var(--pane-edge), var(--shadow-card); }
+main :is(.glass-paper, .band--open > .panel) {
+    box-shadow:
+        inset 0 1px 0 var(--edge-top),
+        inset 0 -1px 0 var(--edge-bottom),
+        inset 0 0 0 1px var(--edge-dark),
+        0 0 0 1px var(--pane-edge),
+        var(--shadow-pane);
+}
+main .nav-card.glass:is(:hover, :focus-visible) {
+    box-shadow:
+        inset 0 1px 0 var(--edge-top),
+        inset 0 -1px 0 var(--edge-bottom),
+        inset 0 0 0 1px var(--edge-dark),
+        0 0 0 1px var(--pane-edge),
+        var(--shadow-card);
+}
+/* the home panes with a header strip were a leftover third recipe: a
+   drawn border and no shadow. Same pane as the rest now, strip kept. */
+.band--open > .panel { border: 0; }
+.band--open > .panel::before { content: ""; }
+
+/* ---- one pane padding ---- (home was 40px, inner pages 48px) */
+.band--open > .panel { --pane-pad: clamp(var(--space-6), 4.4vw, var(--space-12)); }
+.band.featured > .panel--roomy { padding-inline: clamp(var(--space-6), 4.4vw, var(--space-12)); }
+
+/* ---- phones: every top-level pane starts its text on the same line ----
+   Section panes were at 16px, headers and the contents strip at 20px,
+   next cards and the home Veraflux pane at 24px. */
+@media (max-width: 600px) {
+    .glass--frame.panel--roomy { padding-inline: var(--space-4); }
+    .toc, .nav-card, .band.featured > .panel--roomy { padding-inline: var(--space-4); }
+}
+
+/* ---- next-page cards: equal thirds, text centred in the card ---- */
+@media (min-width: 720px) {
+    .nav-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.nav-card { justify-content: center; }
+
+/* ---- the report figure ends on its own sheet ----
+   The capture faded to transparent, so its last rows dissolved into the
+   scenery and the caption sat on the landscape. The sheet now runs behind
+   the capture and the caption, so the fade ends on the capture's own
+   ground. */
+.mount--fade.glass {
+    background:
+        linear-gradient(var(--mount-sheet) 0 0) content-box,
+        var(--g-sheen, linear-gradient(172deg, var(--sky-reflect), transparent 24%)),
+        var(--g-grain, var(--frost)),
+        var(--glass-tint);
+}
+.mount--fade.glass img { box-shadow: none; }
+.mount--fade.glass figcaption { padding: 0.5rem 1rem 0.875rem; }
+
+/* ---- light product captures at night: one rule ----
+   Home thumbnails were dimmed to a grey slab and specimen plates were left
+   pure white. Both now step down the same small amount and nothing else. */
+[data-theme="dark"] .panel .card .card-media { filter: none; }
+[data-theme="dark"] :is(.panel .card .card-media, .spec-plate, .card-media img) { filter: brightness(0.93); }
+[data-theme="dark"] .panel .card .card-media img { filter: none; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .panel .card .card-media { filter: none; }
+    :root:not([data-theme="light"]) :is(.panel .card .card-media, .spec-plate, .card-media img) { filter: brightness(0.93); }
+    :root:not([data-theme="light"]) .panel .card .card-media img { filter: none; }
+}
+
+/* ---- fewer inner boxes ----
+   A caption is text under its figure, not another chip; and the pipeline
+   steps are already cards, so the well around them was a box for boxes. */
+.spec figcaption { width: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.flow.well { padding: 0; background: none; box-shadow: none; }
+/* without its well the diagram has no box to justify spanning the heading
+   column, and its left edge read as a heading. It belongs to the text it
+   illustrates, so it sits in the text column. */
+@media (min-width: 960px) {
+    .rail > .flow.rail-wide { grid-column: 2; }
+}
+/* on phones a pane's corner is 16px, and the boxes inside it had the same
+   16px, so the nesting looked flat. Inner boxes step down to 10px there. */
+@media (max-width: 600px) {
+    .spec, .well, .section .inset { border-radius: var(--r-sm); }
+    .section .mount.inset { --r: var(--r-sm); }
 }

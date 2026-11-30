@@ -110,8 +110,10 @@ RUNTIME_SET = {
     # var(), so that one never reaches this census.
     "--refract", "--refract-post",
     # per-element glass overrides, all with fallbacks in the .glass recipe
-    "--g-back-inset", "--g-back-o", "--g-edge", "--g-grain",
-    "--g-rim-o", "--g-rim-w", "--g-sheen", "--g-shadow",
+    # (--g-back-o and --g-shadow are declared in the stylesheet since the
+    # 2026-11 container pass, so they are no longer runtime-only)
+    "--g-back-inset", "--g-edge", "--g-grain",
+    "--g-rim-o", "--g-rim-w", "--g-sheen",
     # precip.js and the rain layer
     "--rain-T",
     # ambient.js writes these on the marquee and the drawn timeline

@@ -158,7 +158,7 @@
     padding: 0.5rem 0;
 }
 .type-row + .type-row { border-top: 1px solid #ecece7; }
-.type-sample { font-size: clamp(24px, 4.2vw, 44px); line-height: 1.2; white-space: nowrap; }
+.type-sample { font-size: clamp(20px, 4.2vw, 44px); line-height: 1.2; white-space: nowrap; }
 .type-note { font-family: var(--font-body); font-size: 0.875rem; color: #5b5b55; }
 .ff-albert { font-family: 'Spec Albert Sans', sans-serif; }
 .ff-source { font-family: 'Spec Source Sans 3', sans-serif; }
