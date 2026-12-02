@@ -120,7 +120,8 @@ skipping the steps nothing needed. Layout is six tokens: `--page-max` at
 Shape is five steps and nothing else:
 
 ```css
---r-xs: 6px;  --r-sm: 10px;  --r-md: 16px;  --r-lg: 22px;  --r-pill: 999px;
+--r-xs: 4px;  --r-sm: 8px;  --r-md: 12px;  --r-lg: 16px;  --r-pill: 999px;
+--r-key: 10px;   /* keycap buttons only; they do not follow the scale */
 ```
 
 **Nested corners are computed, never picked.** An inner radius is the outer
@@ -199,8 +200,8 @@ tint again (`.glass.panel`), so small text still holds 4.5:1 over the darkest
 part of the forest. Frames with no body text, the nav bar and screenshot mounts,
 stay light.
 
-`.glass--frame` adds the shoji detail: a quiet timber line set 11px inside the
-pane, drawn with `outline-offset: -11px` so it follows the radius.
+Every pane has one edge. `.glass--frame` no longer draws an inner line; the
+class remains on page headers only as a hook for their padding.
 
 ### Capability tiers
 

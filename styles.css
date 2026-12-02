@@ -120,10 +120,11 @@
     --nav-offset: calc(var(--nav-h) + var(--nav-top) * 2);
 
     /* Shape */
-    --r-xs: 6px;
-    --r-sm: 10px;
-    --r-md: 16px;
-    --r-lg: 22px;
+    --r-xs: 4px;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-key: 10px;                   /* keycap buttons only */
     --r-pill: 999px;
 
     /* Elevation. One light, above and slightly left: shadows fall
@@ -585,7 +586,7 @@ main {
     padding: 0.625rem 1.25rem;
     margin-bottom: 7px;              /* room for the wall and its foot */
     border: 0;
-    border-radius: var(--r-sm);      /* was a literal 11px */
+    border-radius: var(--r-key);     /* keycap: fixed, not on the scale */
     font-family: var(--font-body);
     font-size: 0.9375rem;
     font-weight: 600;
@@ -3590,8 +3591,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -0.01em; font-we
     --foot-ink: light-dark(#f1f7f1, #c3cfc4);
     --foot-ink-quiet: light-dark(#eaf3ea, #b4c0b6);
     --foot-ink-strong: light-dark(#f1f7f1, #eef2ec);
-    --foot-link: light-dark(#fbe2c2, #eaa862);
-    --foot-link-hover: light-dark(#fde8cc, #f4c38e);
+    --foot-link: light-dark(#fff1de, #eaa862);
+    --foot-link-hover: light-dark(#fffaf2, #f4c38e);
     --foot-focus: light-dark(#f2bd80, #eaa862);
     --ring-hi: light-dark(#a9d6cc, #a9c4cf);
     --ring-lo: light-dark(#143f3c, #2b3b45);
@@ -3814,4 +3815,33 @@ main .nav-card.glass:is(:hover, :focus-visible) {
 @media (max-width: 600px) {
     .spec, .well, .section .inset { border-radius: var(--r-sm); }
     .section .mount.inset { --r: var(--r-sm); }
+}
+
+/* ---- the three figures are a row of the text, not cards (2026-12-01) ----
+   They were the last cards-inside-a-pane on the site. The cut-face mark and
+   the figures stay; the card surface goes, and a hairline separates them:
+   upright between columns, level between rows where they stack. */
+.stats { gap: 0; }
+.stats > li.inset {
+    padding: var(--space-4) 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.stats > li.inset:first-child { padding-top: 0; }
+.stats > li.inset:last-child { padding-bottom: 0; }
+.stats > li.inset + li.inset { border-top: 1px solid var(--hairline); }
+@media (min-width: 640px) {
+    .stats > li.inset,
+    .stats > li.inset:first-child,
+    .stats > li.inset:last-child { padding: var(--space-1) var(--space-5); }
+    .stats > li.inset:first-child { padding-left: 0; }
+    .stats > li.inset:last-child { padding-right: 0; }
+    .stats > li.inset + li.inset { border-top: 0; border-left: 1px solid var(--hairline); }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+    .rail .stats > li.inset { padding: var(--space-4) 0; }
+    .rail .stats > li.inset:first-child { padding-top: 0; }
+    .rail .stats > li.inset:last-child { padding-bottom: 0; }
+    .rail .stats > li.inset + li.inset { border-left: 0; border-top: 1px solid var(--hairline); }
 }
